@@ -14,6 +14,7 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const isVideo = project.heroImage.toLowerCase().endsWith(".mp4");
 ---
 
 <Layout title={`${project.title} | Research`}>
@@ -21,9 +22,13 @@ const { project } = Astro.props;
   <main id="main-content">
     
     <div class="project-hero">
-      <object data={project.heroImage} type="image/jpg" class="hero-media">
-        <img src={project.heroImage} alt={project.title} />
-      </object>
+      {isVideo ? (
+        <video class="hero-media" autoplay muted loop playsinline poster={project.cardImage} aria-label={`${project.title} imaging sample`}>
+          <source src={project.heroImage} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={project.heroImage} alt="" class="hero-media" />
+      )}
       <div class="hero-overlay"></div>
       <div class="hero-content">
         <h1 class="project-title">{project.title}</h1>
@@ -35,6 +40,27 @@ const { project } = Astro.props;
       
       <div class="tags-container">
         {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+
+      <div class="project-summary" aria-label="Project overview">
+        <section>
+          <p class="summary-label">Question</p>
+          <p>{project.question}</p>
+        </section>
+        <section>
+          <p class="summary-label">Approach</p>
+          <ul>
+            {project.methods.map((method) => <li>{method}</li>)}
+          </ul>
+        </section>
+        <section>
+          <p class="summary-label">My contribution</p>
+          <p>{project.contribution}</p>
+        </section>
+        <section>
+          <p class="summary-label">Output</p>
+          <p>{project.impact}</p>
+        </section>
       </div>
 
       <div class="project-description" set:html={project.description}></div>
@@ -128,6 +154,42 @@ const { project } = Astro.props;
     margin-bottom: 3rem;
   }
 
+  .project-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 0 3rem;
+    font-family: 'Helvetica', sans-serif;
+  }
+
+  .project-summary section {
+    padding: 1.25rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #f9fafb;
+  }
+
+  .project-summary p { margin: 0; line-height: 1.6; color: #374151; }
+  .project-summary .summary-label {
+    margin-bottom: 0.55rem;
+    color: #6366f1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .project-summary ul { margin: 0; padding-left: 1.15rem; color: #374151; }
+  .project-summary li { margin-bottom: 0.4rem; line-height: 1.45; }
+  .project-summary li:last-child { margin-bottom: 0; }
+
+  @media (max-width: 640px) {
+    .project-summary { grid-template-columns: 1fr; }
+    .hero-content { padding: 1.5rem; }
+    .project-title { font-size: 2.15rem; }
+    .project-subtitle { font-size: 1.1rem; }
+  }
+
   /* This targets paragraphs inside the description that you wrote in the data file */
   .project-description :global(p) {
     margin-bottom: 1.5rem;
@@ -174,4 +236,6 @@ const { project } = Astro.props;
   /* Dark Mode Adjustments */
   :global(.dark) .tag { background: #1f2937; border-color: #374151; color: #a855f7; }
   :global(.dark) .project-description { color: #d1d5db; }
+  :global(.dark) .project-summary section { background: #1f2937; border-color: #374151; }
+  :global(.dark) .project-summary p, :global(.dark) .project-summary ul { color: #d1d5db; }
 </style>

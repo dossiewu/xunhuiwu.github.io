@@ -2,7 +2,7 @@ export const SITE = {
   website: "https://dossiewu.github.io/", // replace this with your deployed domain
   author: "Xunhui Wu",
   profile: "www.linkedin.com/in/dossiewu/",
-  desc: "Ph.D. Candidate at Northwestern University studying Neuroscience. Passionate about uncovering how brain circuits shape behavior and mental health.",
+  desc: "Neuroscience Ph.D. candidate developing in vivo optical and computational methods to study neural circuit dynamics, pharmacology, and behavior.",
   title: "<Xunhui Wu />",
   ogImage: "astropaper-og.jpg",
   lightAndDarkMode: false,
@@ -14,7 +14,7 @@ export const SITE = {
   editPost: {
     enabled: true,
     text: "Edit page",
-    url: "https://github.com/satnaing/astro-paper/edit/main/",
+    url: "https://github.com/dossiewu/dossiewu.github.io/edit/main/",
   },
   dynamicOgImage: true,
   dir: "ltr", // "rtl" | "auto"

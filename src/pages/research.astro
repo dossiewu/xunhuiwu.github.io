@@ -13,6 +13,7 @@ import { projects } from "@/data/projects"; // Import your project data
     
     <div class="page-header">
       <h1 class="page-title">&lt;Research &amp; Projects /&gt;</h1>
+      <p class="research-intro">I study how neural circuits encode pharmacological and behavioral states, and I build the experimental and computational tools needed to measure those dynamics <em>in vivo</em>. Each project below connects a biological question with a technical approach, my contribution, and the resulting scientific output.</p>
     </div>
 
     <details class="publications-accordion">
@@ -58,7 +59,9 @@ import { projects } from "@/data/projects"; // Import your project data
           </div>
           <div class="tile-content">
             <h3 class="tile-title">{project.title}</h3>
+            <p class="tile-question">{project.question}</p>
             <p class="tile-tags">{project.tags.slice(0, 3).join(" · ")}</p>
+            <span class="tile-link">Explore project <span aria-hidden="true">→</span></span>
           </div>
         </a>
       ))}
@@ -83,6 +86,15 @@ import { projects } from "@/data/projects"; // Import your project data
     background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+
+  .research-intro {
+    max-width: 760px;
+    margin: 1rem auto 0;
+    color: #4b5563;
+    font-family: 'Helvetica', sans-serif;
+    font-size: 1.08rem;
+    line-height: 1.7;
   }
 
   /* --- PUBLICATIONS ACCORDION --- */
@@ -156,11 +168,25 @@ import { projects } from "@/data/projects"; // Import your project data
     margin: 0 0 0.5rem 0;
     color: #111827;
   }
+  .tile-question {
+    margin: 0 0 1rem;
+    color: #374151;
+    font-family: 'Helvetica', sans-serif;
+    line-height: 1.55;
+  }
   .tile-tags {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.9rem;
     color: #6b7280;
     margin: 0;
+  }
+  .tile-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: #6366f1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
   }
 
 .pub-link {
@@ -178,4 +204,5 @@ import { projects } from "@/data/projects"; // Import your project data
   :global(.dark) .accordion-content { border-color: #374151; }
   :global(.dark) .pub-list li, :global(.dark) .tile-tags { color: #ffffff; }
   :global(.dark) .accordion-title, :global(.dark) .tile-title { color: #ffffff; }
+  :global(.dark) .research-intro, :global(.dark) .tile-question { color: #d1d5db; }
 </style>
